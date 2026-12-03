@@ -16,7 +16,7 @@ std::vector<int> readInputFile(const std::string &filename) {
   return values;
 }
 
-int part1(std::vector<int> ids) {
+std::vector<std::pair<int, int>> getSortedIDMap(std::vector<int> ids) {
 
   std::map<int, int> idMap = std::map<int, int>();
 
@@ -36,14 +36,27 @@ int part1(std::vector<int> ids) {
   std::sort(idMapVec.begin(), idMapVec.end(),
             [](const auto &a, const auto &b) { return a.second > b.second; });
 
+  return idMapVec;
+}
+
+int part1(std::vector<std::pair<int, int>> idMapVec) {
+  return idMapVec[0].first * idMapVec[1].first * idMapVec[2].first;
+}
+
+int part2(std::vector<std::pair<int, int>> idMapVec) {
+  std::reverse(idMapVec.begin(), idMapVec.end());
   return idMapVec[0].first * idMapVec[1].first * idMapVec[2].first;
 }
 
 int main(int argc, char *argv[]) {
   std::vector<int> ids = readInputFile(argv[1]);
 
-  int p1_answer = part1(ids);
+  std::vector<std::pair<int, int>> idMapVec = getSortedIDMap(ids);
+  int p1_answer = part1(idMapVec);
   std::cout << "Part 1: " << p1_answer << std::endl;
+
+  int p2_answer = part2(idMapVec);
+  std::cout << "Part 2: " << p2_answer << std::endl;
 
   return 0;
 }
